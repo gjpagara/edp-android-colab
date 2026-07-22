@@ -1,4 +1,4 @@
-package com.example.myapplication
+package com.example.lab_activity_2
 
 import android.os.Bundle
 import android.content.res.Configuration
@@ -220,7 +220,7 @@ fun ProfileScreen() {
 
                     painter =
                         painterResource(
-                            id = R.drawable.profile_picture
+                            id = R.drawable.profile_photo
                         ),
 
 
@@ -262,7 +262,7 @@ fun ProfileScreen() {
             )
             Text(
 
-                "Argie Segovia",
+                "Garry James Pagara",
 
                 style =
                     MaterialTheme.typography.headlineSmall
@@ -309,7 +309,6 @@ fun ProfileScreen() {
                     onClick = {}
 
                 ) {
-
 
                     Text("Message")
 
@@ -400,7 +399,7 @@ fun ProfileScreen() {
 
                     InfoRow(
                         Icons.Default.Email,
-                        "argie@compute.org"
+                        "ada@compute.org"
 
                     )
                     Spacer(
@@ -409,8 +408,7 @@ fun ProfileScreen() {
 
                     InfoRow(
                         Icons.Default.LocationOn,
-                        "Philippines"
-
+                        "London, United Kingdom"
                     )
 
 
