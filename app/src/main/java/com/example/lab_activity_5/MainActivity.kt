@@ -49,11 +49,8 @@ class MainActivity : ComponentActivity() {
 
 @Composable
 fun ReactiveScreen() {
-    // 'count' is STATE: remember keeps it across recompositions,
-    // mutableStateOf makes Compose watch it for changes.
     var count by remember { mutableStateOf(0) }
 
-    // 'name' uses rememberSaveable so it survives rotation.
     var name by rememberSaveable { mutableStateOf("") }
 
     Column(
@@ -63,7 +60,6 @@ fun ReactiveScreen() {
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center
     ) {
-        // Part B: Greeting
         Text(
             text = if (name.isBlank()) "Hello, stranger!"
             else "Hello, $name!",
@@ -73,12 +69,11 @@ fun ReactiveScreen() {
         Spacer(Modifier.height(16.dp))
         OutlinedTextField(
             value = name,
-            onValueChange = { name = it }, // WRITE updates the state
+            onValueChange = { name = it }, 
             label = { Text("Enter your name") }
         )
         Spacer(Modifier.height(32.dp))
 
-        // Part D: Hoisted Counter
         CounterControls(
             count = count,
             onIncrement = { count++ },
@@ -88,11 +83,10 @@ fun ReactiveScreen() {
     }
 }
 
-// Part D: Stateless Counter Component
 @Composable
 fun CounterControls(
-    count: Int, // value flows DOWN
-    onIncrement: () -> Unit, // events flow UP
+    count: Int,
+    onIncrement: () -> Unit,
     onDecrement: () -> Unit,
     onReset: () -> Unit
 ) {
